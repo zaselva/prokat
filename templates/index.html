@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="kg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Rental Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-900">
+
+    <header class="border-b border-gray-100 sticky top-0 bg-white z-50">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/" class="text-2xl font-extrabold tracking-tighter uppercase">PROKAT<span
+                    class="text-gray-400">.</span></a>
+
+            <nav class="hidden md:flex gap-8 text-[13px] font-bold uppercase tracking-widest text-gray-500">
+                <a href="#" class="hover:text-black transition">Аялдар үчүн</a>
+                <a href="#" class="hover:text-black transition">Эркектер үчүн</a>
+                <a href="#" class="hover:text-black transition">Унаалар</a>
+                <a href="#" class="text-red-500">Sale</a>
+            </nav>
+
+            <div class="flex items-center gap-6 text-sm font-bold uppercase tracking-tighter">
+                {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="hover:underline italic">Менин кабинетим</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="hover:underline">Кирүү</a>
+                {% endif %}
+                <div class="relative cursor-pointer">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="1.5" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1400px] mx-auto px-6 py-12 flex flex-col md:flex-row gap-12">
+
+        <aside class="w-full md:w-64 shrink-0">
+            <h2 class="text-2xl font-bold mb-8 italic">New & Trending</h2>
+
+            <div class="space-y-10">
+                <div>
+                    <h3 class="text-[11px] font-black uppercase tracking-[2px] mb-4 text-gray-400 border-b pb-2">
+                        Категориялар</h3>
+                    <ul class="space-y-3 text-sm font-medium text-gray-600">
+                        <li><a href="{% url 'home' %}" class="hover:text-black transition">Бардык жаңылыктар</a></li>
+                        {% for cat in categories %}
+                        <li><a href="?category={{ cat.id }}" class="hover:text-black transition">{{ cat.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-[11px] font-black uppercase tracking-[2px] mb-4 text-gray-400 border-b pb-2">Фильтр
+                    </h3>
+                    <p class="text-[12px] text-gray-400 italic">Жакында кошулат...</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="flex-1">
+            <div class="flex justify-between items-end mb-10 border-b border-gray-100 pb-4">
+                <span class="text-xs text-gray-400 font-medium uppercase tracking-widest">{{ products.count }} товар
+                    табылды</span>
+                <select class="text-xs font-bold uppercase bg-transparent outline-none">
+                    <option>Иреттөө: Тандалгандар</option>
+                    <option>Баасы: Арзан</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+                {% for product in products %}
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden bg-gray-50 mb-4 relative">
+                        <img src="{{ product.image.url }}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4">
+                            <span
+                                class="bg-white text-[10px] font-bold px-3 py-1 uppercase tracking-tighter shadow-sm italic">New
+                                Arrival</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-sm font-bold text-gray-900 leading-tight">{{ product.title }}</h3>
+                            <span class="text-sm font-light text-gray-500">${{ product.price }}</span>
+                        </div>
+                        <p class="text-[12px] text-gray-400 font-medium italic">{{ product.category.name }}</p>
+                        <p class="text-[11px] text-gray-400 leading-relaxed line-clamp-2 pt-2">{{ product.description }}
+                        </p>
+                    </div>
+
+                    <a href="{% url 'product_detail' product.pk %}"
+                        class="mt-4 inline-block border-b border-black pb-1 text-[10px] font-black uppercase tracking-widest hover:text-gray-400 hover:border-gray-400 transition">
+                        Толук көрүү
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

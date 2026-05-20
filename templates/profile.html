@@ -1,0 +1,56 @@
+<main class="container-xl py-16">
+    <div class="flex flex-col md:flex-row gap-20">
+        <aside class="w-full md:w-64 shrink-0">
+            <div class="sidebar-sticky">
+                <div class="mb-10 text-center md:text-left">
+                    <div
+                        class="w-24 h-24 bg-gray-100 rounded-full mx-auto md:mx-0 mb-6 flex items-center justify-center text-2xl font-bold text-gray-400">
+                        {{ user.username|slice:":1"|upper }}
+                    </div>
+                    <h1 class="text-2xl font-[800] tracking-tighter uppercase italic">{{ user.username }}</h1>
+                    <p class="text-[11px] text-gray-400 font-bold uppercase tracking-widest mt-2">{{ user.email }}</p>
+                </div>
+
+                <nav class="space-y-4 border-t border-gray-100 pt-8">
+                    <a href="{% url 'add_product' %}"
+                        class="block bg-black text-white text-center py-4 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-blue-600 transition shadow-lg">
+                        Товар кошуу +
+                    </a>
+                    <a href="{% url 'logout' %}"
+                        class="block text-center py-4 text-[10px] font-black uppercase tracking-[0.2em] text-red-500 border border-red-100 hover:bg-red-50 transition">
+                        Чыгуу
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="flex-1">
+            <h2 class="text-[10px] font-black uppercase tracking-[0.3em] mb-10 text-gray-300 border-b pb-4">Менин
+                жарыяларым</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
+                {% for product in user_products %}
+                <div class="flex gap-6 border border-gray-100 p-4 rounded-xl hover:shadow-md transition">
+                    <div class="w-32 h-32 shrink-0 overflow-hidden rounded-lg bg-gray-50">
+                        <img src="{{ product.image.url }}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col justify-between py-2">
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-tight">{{ product.title }}</h3>
+                            <p class="text-xs text-blue-600 font-bold mt-1">{{ product.price }} сом</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#"
+                                class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-black transition">Өзгөртүү</a>
+                            <a href="#"
+                                class="text-[10px] font-black uppercase tracking-widest text-red-400 hover:text-red-600 transition">Өчүрүү</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-sm text-gray-400 italic">Сизде азырынча жарыялар жок.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
